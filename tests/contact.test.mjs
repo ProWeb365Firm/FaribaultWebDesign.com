@@ -311,10 +311,10 @@ test("deployment configuration and form markup match", async () => {
   const html = await fs.readFile(new URL("../contact/index.html", import.meta.url), "utf8");
   assert.match(html, /<form action="\/api\/contact" method="post" class="wpcf7-form init"/);
   assert.ok(html.includes('class="wpcf7-turnstile cf-turnstile" data-sitekey="0x4AAAAAAF3nwn6YnOm37mYa"'));
-  assert.ok(!html.includes("https://forms.faribaultwebdesign.com/send.php"));
+  assert.ok(!html.includes("send.php"));
   for (const page of ["../index.html", "../contact/index.html"]) {
     const page_html = await fs.readFile(new URL(page, import.meta.url), "utf8");
-    assert.ok(!page_html.includes("https://forms.faribaultwebdesign.com/send.php"), page);
+    assert.ok(!page_html.includes("send.php"), page);
     assert.equal((page_html.match(/<form action="\/api\/contact"/g) || []).length, page.includes("contact/") ? 1 : 2, page);
     assert.ok(page_html.includes('id="fw-sent-msg"'), page);
     for (const name of ["_return", "your-name", "your-email", "your-phone", "your-message", "website_url"]) {
