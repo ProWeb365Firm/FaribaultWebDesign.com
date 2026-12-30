@@ -105,7 +105,7 @@ test("sends a valid submission with all email details", async () => {
   assert.equal(sent.length, 1);
   const m = sent[0];
   assert.deepEqual(m.from, { name: "Faribault Web Design Website", email: "leads@faribaultwebdesign.com" });
-  assert.equal(m.to, "windel.bangahon.wb@gmail.com");
+  assert.equal(m.to, "info@faribaultwebdesign.com");
   assert.equal(m.replyTo, "jane@example.com");
   assert.equal(m.subject, "New lead from faribaultwebdesign.com (Contact page) - Jane Doe");
   assert.ok(!m.text.includes("_wpcf7"));
@@ -209,7 +209,7 @@ test("preserves field length limits and rejects duplicate fields and added recip
   assert.equal(duplicate.status, 400);
   assert.equal(sent.length, 1);
   assert.equal((await submit({ LEAD_TO: "attacker@example.com", to: "attacker@example.com" })).status, 200);
-  assert.equal(sent[1].to, "windel.bangahon.wb@gmail.com");
+  assert.equal(sent[1].to, "info@faribaultwebdesign.com");
 });
 
 test("rejects bad or missing Turnstile tokens", async () => {
@@ -303,7 +303,7 @@ test("deployment configuration and form markup match", async () => {
   for (const c of [config, staging]) {
     assert.deepEqual(c.send_email, [{ name: "EMAIL" }]);
     assert.deepEqual(c.assets.run_worker_first, ["/api/contact"]);
-    assert.equal(c.vars.LEAD_TO, "windel.bangahon.wb@gmail.com");
+    assert.equal(c.vars.LEAD_TO, "info@faribaultwebdesign.com");
     assert.equal(c.vars.TURNSTILE_SECRET, undefined);
   }
   assert.equal(config.name, "faribaultwebdesign-com");
